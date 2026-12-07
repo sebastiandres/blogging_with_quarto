@@ -1,0 +1,71 @@
+---
+title: "PyCon Chile 2026"
+title-en: "PyCon Chile 2026"
+date: "2026-11-14"
+categories: [ia]
+---
+
+:::{.content-visible when-profile="esp"}
+
+El sábado 13 de noviembre fue una nueva versión presencial de la PyCon Chile. 
+
+![Yo estuve ayudando con las acreditaciones](./images/pycon_1.jpg){width=50%}
+
+![Algunos de los voluntarios](./images/pycon_2.jpg){width=50%}
+
+Aproveché para conversar con muchas personas en el evento. Había 2 preguntas que me interesaba conversar. 
+
+#1: ¿Por qué hacen el esfuerzo de venir a un evento presencial? ¿Qué esperan obtener aquí hoy?
+
+#2: ¿Postularás una charla el próximo año?
+
+La primera pregunta es crítica: la IA ha revolucionado la forma en que programamos. Las estadísticas de visualización de temas tech muestran una baja sostenida: claro, antes había que aprender el detalle para programar. Hoy no es necesario (aunque el conocimiento no estorba). 
+¿Por qué la gente se motiva para ir a un evento presencial entonces?
+
+Primera sorpresa: en eventos anteriores la mayor parte de la gente programaba en Python como parte de su trabajo. Hoy a las PyCon llega gente de todos los niveles (muchos recién partiendo) y de profesiones bien diversas. Creo que se debe a que la IA ha hecho más transversal el uso de Python y ha permitido abrir la comunidad hacia personas que antes no se atrevían a participar. Me pareció un efecto inesperado y positivo del uso de asistentes de código con IA.
+
+Pero si la gente ya no necesita ir a conferencias para averiguar sobre nuevas librerías o aprender cómo solucionar un problema específico, ¿por qué hacer el esfuerzo de asistir a un evento?
+
+Segunda (no tan) sorpresa: el reconocimiento al valor de participar en una comunidad. Las conversaciones que tuve hablaban de ampliar redes, buscar inspiración o encontrar trabajo. Eventos como la PyCon nos permiten tener conversaciones de pasillo y encuentros inesperados que simplemente no se dan de otra manera, y que ayudan a que nuevas personas se sumen a la comunidad de Python Chile.
+
+La segunda pregunta es parte de lo que me gustaría cambiar. Que la gente se atreva a hablar en un evento es una misión personal. Creo que es algo que todos deberían intentar, al menos una vez en la vida: tener un hijo, plantar un árbol, escribir un libro, dar una charla. 
+
+Ser speaker en un evento es un cheatcode que pocos usan. Es la manera más fácil de hacer networking. No tienes que hacer esfuerzo: la gente se te acerca a conversar, hablas de un tema que dominas bien, y tiene el beneficio extra de enriquecer tu CV. Y sin embargo, pocas personas se atreven. Lo sé porque he trabajado organizando varios eventos. Depende del evento, pero se seleccionan entre el 10% y el 30% de los postulantes. Y sinceramente, lo peor que te puede pasar al postular una charla es que te llegue un correo que diga "lo sentimos, tu charla no fue aceptada". En 2025 me dijeron que no a un workshop sobre Data Storytelling en la PyCon US, pero algunos meses después lo aceptaron en la EuroPython 🤷 .
+
+Cuando les pregunto por qué no postulan una charla, las respuestas son típicamente "no tengo nada interesante que contar" o "me da vergüenza hablar en público". Para lo primero, puedes postular una charla sobre algo que quieras aprender. Eso fue lo que hice en mi primera charla en Python Chile. Quería aprender streamlit, así que postulé una charla sobre eso y aprendí en el camino. Para lo segundo, te tengo una mala noticia. Los nervios de hablar en público nunca se van del todo. Disminuyen, aprendes a controlarlos, pero nunca se van del todo. Así que no queda más que lanzarse a la piscina.
+
+Me gustó mucho hablar con la gente. Ser organizador de eventos te abre muchas puertas también.
+:::
+
+:::{.content-visible when-profile="eng"}
+
+On Saturday, November 13, there was a new in-person edition of PyCon Chile.
+
+![I helped with registration](./images/pycon_1.jpg){width=50%}
+
+![Some of the volunteers](./images/pycon_2.jpg){width=35%}
+
+I took the chance to talk with many people at the event. There were two questions I was interested in discussing.
+
+#1: Why do people make the effort to come to an in-person event? What do they hope to get out of it today?
+
+#2: Will you submit a talk next year?
+
+The first question is critical. AI has revolutionized the way we program. Viewership statistics for tech topics show a steady decline: before, you had to learn the details to program, and today that isn't necessary (though knowing them doesn't hurt).
+So why are people motivated to attend an in-person event?
+
+First surprise: at earlier events, most people programmed in Python as part of their job. Today PyCon attracts people at every level (many just starting out) and from very diverse professions. I think this is because AI has made using Python more widespread and has opened the community to people who never would have dared to take part before. I found this an unexpected and positive effect of using AI coding assistants.
+
+But if people no longer need to attend conferences to find out about new libraries or learn how to solve a specific problem, why make the effort to attend an event?
+
+Second (not so) surprise: the recognition of the value of being part of a community. The conversations I had were about expanding networks, finding inspiration, or finding work. Events like PyCon allow hallway conversations and unexpected encounters that simply don't happen any other way, and they help new people join the Python Chile community.
+
+The second question is part of what I'd like to change. Getting people to speak at an event is a personal mission. I think everyone should try it at least once in their life: have a child, plant a tree, write a book, give a talk.
+
+Being a speaker at an event is a cheat code few people use. It's the easiest way to network. You don't have to make much effort: people come up to talk to you, you discuss a topic you know well, and it has the extra benefit of enriching your CV. Yet few people dare. I know because I've worked organizing several events. It depends on the event, but between 10% and 30% of applicants are selected. And honestly, the worst that can happen when you submit a talk is getting an email that says "we're sorry, your talk was not accepted." In 2025 I was turned down for a workshop on Data Storytelling at PyCon US, but a few months later it was accepted at EuroPython 🤷.
+
+When I ask people why they don't submit a talk, the typical answers are "I don't have anything interesting to tell" or "I'm embarrassed to speak in public." For the first, you can submit a talk about something you want to learn. That's what I did with my first talk at Python Chile: I wanted to learn Streamlit, so I submitted a talk about it and learned along the way. For the second, I have some bad news. Nerves about public speaking never fully go away. They decrease and you learn to manage them, but they never disappear completely. So there's no choice but to jump into the pool.
+
+I really enjoyed talking with people. Being an event organizer also opens many doors.
+
+:::

@@ -32,7 +32,8 @@ website:
       - text: "Stories"
         href: pages/writing.qmd
       - text: "Art"
-        href: pages/art.qmd
+        href: https://art.sebastiandres.xyz/
+        target: _blank
     right:
       - text: "About me"
         href: pages/about.qmd

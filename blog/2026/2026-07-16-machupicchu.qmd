@@ -1,0 +1,80 @@
+---
+title: "Vacaciones en Cusco y Machu Picchu"
+title-en: "Vacations on Cusco and Machu Picchu"
+date: "2026-07-16"
+categories: [vacaciones, Perú]
+---
+
+:::{.content-visible when-profile="esp"}
+Durante nuestras últimas vacaciones visitamos Cusco y Machu Picchu, en Perú. 
+Aunque tanto Cuzco como Cusco son aceptadas por la RAE, pero Cusco (del nombre quechua Qosco) es la preferida por los locales. 
+Lo he dicho mal toda mi vida. No es no Machu Pichu (ma-chu-pi-chu) sino Machu Picchu (,ma-chu-pi**k**-chu).
+
+**Cusco**  
+El centro histórico está muy bien conservado. Es impresionante ver la técnica de construcción de los incas, y muros y construcciones todavía en pie. Resulta asombrosa la precisión con la cual estaban cortadas las piedras, y la forma en la que logran hacerlas encajar.  
+Me parece que hay dos técnicas: Una, de bloques más bien cuadrados, más parecido como construimos hoy día, de manera más regular, estructurada y ordenada, y otra con rocas bastante más irregulares, y que desencajaban entre ellas como puzzle. Estas tienen que ser piedras hechas a medida.
+
+**Pisaq** 
+Fue el lugar a mayor altura que visitamos, 3600 msnm. Nos explicaron que los incas construían en la cima de los cerros por razones prácticas: evitar los desbordes del río y la caída de rocas durante las torrenciales lluvias, estar más cerca del sol (Inti, su deidad principal), e imagino también por razones defensivas. Construían con roca porque no existían mejores alternativas: no tenían madera el no contar con árboles, sino matorrales y arbustos.
+
+**Ollantaytambo**
+Me costaba recordar y pronunciar el nombre de este pueblo, hasta que me explicaron que era el "tambo de Ollantay". Un tambo es un puestos de relevo de los chasquis (los mensajeros corredores de los incas). Así que, aunque hoy es una ciudad, en su tiempo fue solo un puesto de relevo.
+El sitio arqueológico de Ollantaytambo es impresionante.
+La ciudad tiene un gran mercado de artesanías.
+Me sorprendió una buena cafetería, y una buena cultura del café y del chocolate en Perú. 
+
+**Machu Picchu**
+Es mucho más grande de lo que imaginé. Una ciudad completa, construida "en la punta del cerro", que obviamente no sigue el sistema damero de las cuadras de los españoles, y que se adapta a la escarpada geografía. 
+
+Es dificil traducir a palabras lo impresionante de Machu Picchu. ¿Cómo y porqué construyeron de esa manera hace más de 500 años?
+
+Algunas cosas que aprendimos:  
+
+* La ciudad no alcanzó a ser terminada, y fue abandonada durante la conquista. Los locales sabían de su existencia, y fue "re-descubierta" en 1906 por un británico y compartida nuevamente con el mundo.
+* Estar oculta la protegió de los españoles, pero no está intacta: más de 40,000 artefactos y todo el oro fue retirado durante las escavaciones.
+* No se sabe el nombre original. Machu Picchu es el nombre de uno de los cerros y significa montaña vieja, mientras el otro es Huayna Picchu que significa montaña joven.
+
+![Construcciones para toda la vida](./images/peru_1.jpg){width=50%}
+
+![Machu Picchu: ¡impresionante!](./images/peru_2.jpg){width=50%}
+
+![Mira esas piedras, ¡geometría perfecta!](./images/peru_3.jpg){width=50%}
+
+:::
+
+:::{.content-visible when-profile="eng"}
+During our last vacation we visited Cusco and Machu Picchu, in Peru.
+Both "Cuzco" and "Cusco" are accepted by the RAE (the Royal Spanish Academy), but Cusco (from the Quechua name Qosco) is the one preferred by the locals.
+I have been saying it wrong my whole life. It is not Machu Pichu (ma-chu-pi-chu) but Machu Picchu (ma-chu-pi**k**-chu).
+
+**Cusco**
+The historic center is very well preserved. It is impressive to see the Inca construction technique, with walls and buildings still standing. The precision with which the stones were cut, and the way they fit together, is astonishing.
+I think there are two techniques: one with fairly square blocks, closer to how we build today, more regular, structured and orderly, and another with much more irregular rocks that fit together like a puzzle. These must be stones cut to measure.
+
+**Pisaq**
+It was the highest place we visited, at 3,600 meters above sea level. We were told that the Incas built on top of the hills for practical reasons: to avoid floods from the river and rockfalls during torrential rains, to be closer to the sun (Inti, their main deity), and, I imagine, also for defensive reasons. They built with stone because there were no better alternatives: there were no trees for wood, only scrub and shrubs.
+
+**Ollantaytambo**
+I struggled to remember and pronounce the name of this town, until I was told it means "the tambo of Ollantay". A tambo was a relay station for the chasquis (the Inca messenger runners). So although today it is a town, in its time it was only a relay station.
+The Ollantaytambo archaeological site is impressive.
+The town has a large handicraft market.
+I was surprised by the good cafés, and by the strong coffee and chocolate culture in Peru.
+
+**Machu Picchu**
+It is much bigger than I imagined. A complete city, built "on the top of the hill", which obviously does not follow the grid layout of the Spanish towns, and instead adapts to the steep geography.
+
+It is hard to put into words how impressive Machu Picchu is. How and why did they build that way more than 500 years ago?
+
+Some things we learned:
+
+* The city was never fully finished, and it was abandoned during the conquest. The locals knew it existed, and it was "re-discovered" in 1906 by a Briton and shared with the world again.
+* Being hidden protected it from the Spanish, but it is not intact: more than 40,000 artifacts were removed during the excavations, along with all the gold.
+* Its original name is unknown. Machu Picchu is the name of one of the hills and means "old mountain", while the other one is Huayna Picchu, which means "young mountain".
+
+![Buildings made to last a lifetime](./images/peru_1.jpg){width=35%}
+
+![Machu Picchu: incredible!](./images/peru_2.jpg){width=50%}
+
+![Look at those stones, perfect geometry!](./images/peru_3.jpg){width=35%}
+
+:::

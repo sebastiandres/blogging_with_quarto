@@ -1,5 +1,5 @@
-QMD_PATH = "./blog/2026/2026-08-15-marchetti.qmd"
-HTML_PATH = "_site/blog/2026/2026-08-15-marchetti.html"
+QMD_PATH = "./blog/2026/2026-12-07-embeddings.qmd"
+HTML_PATH = "_site/blog/2026/2026-12-07-embeddings.html"
 
 # Use the project venv's Python so posts with code cells can execute
 # (system python3 lacks pyyaml/jupyter -> "No module named 'yaml'").

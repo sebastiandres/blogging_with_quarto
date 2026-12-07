@@ -32,7 +32,8 @@ website:
       - text: "Cuentos"
         href: pages/writing.qmd
       - text: "Arte"
-        href: pages/art.qmd
+        href: https://art.sebastiandres.xyz/
+        target: _blank
     right:
       - text: "Sobre mí"
         href: pages/about.qmd
@@ -42,6 +43,11 @@ website:
         href: pages/blog.xml  # Note: This matches the 'blog.qmd' file name
 
 lang: es
+
+# Quarto's built-in Spanish says "Autor/a"; this site's author is male.
+language:
+  title-block-author-single: "Autor"
+  listing-page-field-author: "Autor"
 
 format:
   html:
