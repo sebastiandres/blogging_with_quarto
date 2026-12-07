@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.25">
@@ -7,8 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="sebastiandres">
+<meta name="dcterms.date" content="2026-12-07">
 
-<title>Vacaciones en Cusco y Machu Picchu – sebastiandres</title>
+<title>Embeddings: high dimensions are weird – sebastiandres</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -57,17 +58,17 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No se han encontrado resultados",
-    "search-matching-documents-text": "documentos encontrados",
-    "search-copy-link-title": "Copiar el enlace en la búsqueda",
-    "search-hide-matches-text": "Ocultar resultados adicionales",
-    "search-more-match-text": "resultado adicional en este documento",
-    "search-more-matches-text": "resultados adicionales en este documento",
-    "search-clear-button-title": "Borrar",
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancelar",
-    "search-submit-button-title": "Enviar",
-    "search-label": "Buscar"
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
   }
 }</script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HG9BYLK8FC"></script>
@@ -100,8 +101,8 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
     <span class="navbar-title">sebastiandres</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Buscar"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -112,25 +113,25 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../pages/talks.html"> 
-<span class="menu-text">Charlas</span></a>
+<span class="menu-text">Talks</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../pages/reading.html"> 
-<span class="menu-text">Lecturas</span></a>
+<span class="menu-text">Reading</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../pages/projects.html"> 
-<span class="menu-text">Proyectos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../pages/articles.html"> 
-<span class="menu-text">Artículos</span></a>
+<span class="menu-text">Articles</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutoriales" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Tutoriales</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tutorials</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutoriales">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
         <li>
     <a class="dropdown-item" href="../../tutorial/quarto.html">
  <span class="dropdown-text">Quarto</span></a>
@@ -147,21 +148,21 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../../pages/writing.html"> 
-<span class="menu-text">Cuentos</span></a>
+<span class="menu-text">Stories</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://art.sebastiandres.xyz/" target="_blank"> 
-<span class="menu-text">Arte</span></a>
+<span class="menu-text">Art</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../pages/about.html"> 
-<span class="menu-text">Sobre mí</span></a>
+<span class="menu-text">About me</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../.././eng/index.html"> 
-<span class="menu-text">ENG</span></a>
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">ESP</span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="../../pages/blog.xml"> <i class="bi bi-rss" role="img">
@@ -187,8 +188,9 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Vacaciones en Cusco y Machu Picchu</h1>
+<h1 class="title">Embeddings: high dimensions are weird</h1>
   <div class="quarto-categories">
+    <div class="quarto-category">embeddings</div>
     <div class="quarto-category">ia</div>
   </div>
   </div>
@@ -198,16 +200,16 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
              <p>sebastiandres </p>
           </div>
   </div>
     
     <div>
-    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">16 de junio de 2026</p>
+      <p class="date">December 7, 2026</p>
     </div>
   </div>
   
@@ -219,18 +221,6 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 </header>
 
 
-<p>Durante nuestras últimas vacaciones visitamos Cusco y Machu Picchu, en Perú.</p>
-<p>Aclaraciones: Aunque tanto Cuzco como Cusco son aceptadas por la RAE, Cusco (del nombre quechua Qosco) es la preferida por los locales.<br>
-Aprendizaje 2: Lo he dicho mal toda mi vida. No es no Machu Pichu (ma-chu-pi-chu) sino Machu Picchu (,ma-chu-pi<strong>k</strong>-chu).</p>
-<p><strong>Cusco</strong><br>
-El centro histórico está muy bien conservado. Es impresionante ver la técnica de construcción de los incas, y muros y construcciones todavía en pie. Resulta asombrosa la precisión con la cual estaban cortadas las piedras, y la forma en la que logran hacerlas encajar.<br>
-Me parece que hay dos técnicas: Una, de bloques más bien cuadrados, más parecido como construimos hoy día, de manera más estructurada y ordenada, y otra con rocas bastante más irregulares, y que desencajaban entre ellas como puzzle muy de otros otros.</p>
-<p><strong>Pisaq</strong> Fue el lugar a mayor altura que visitamos, 3600 msnm. Nos explicaron que los incas construían en la cima de los cerros por razones prácticas: evitar los desbordes del río y la caída de rocas durante las torrenciales lluvias, estar más cerca del sol (Inti, su deidad principal), e imagino también por razones defensivas. Construían con roca porque no existían mejores alternativas: no tenían madera el no contar con árboles, sino matorrales y arbustos.</p>
-<p><strong>Ollantaytambo</strong> Me costaba recordar y pronunciar el nombre de este pueblo, hasta que me explicaron que era un tambo, uno de los puestos de relevo de los chasquis (los mensajeros corredores de los incas). Así que, más que una ciudad, es un tambo llamado Ollantay.<br>
-El sitio arqueológico de Ollantaytambo es impresionante. La ciudad tiene un gran mercado de artesanías. Me sorprendió una buena cafetería, y una buena cultura del café y del chocolate en Perú.</p>
-<p><strong>Machu Picchu</strong> Es realmente grande. Una ciudad completa, construida “a la punta del cerro”, que obviamente no sigue el sistema de cuadras de los españoles, sino que se adapta al terreno.<br>
-Es difícil de explicar lo impresionante que es ver y tratar de entender como y porque construyeron de esa manera hace más de 500 años. Algunas cosas que aprendimos:<br>
-* La ciudad no alcanzó a ser terminada, y fue abandonada durante la conquista. Los locales sabían de su existencia, y fue “re-descubierta” por X en 1906 y compartida al mundo. * Estar oculta la protegió de los españoles, pero no está intacta: más de 40,000 artefactos y todo el oro fue retirado durante las escavaciones. * No se sabe el nombre original. Machu Picchu es el nombre de uno de los cerros y significa montaña vieja, mientras el otro es Huayna Picchu que significa montaña joven. *</p>
 
 
 
@@ -334,12 +324,12 @@ document.addEventListener("click", function (e) {
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copiado");
+      button.setAttribute("title", "Copied!");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copiado");
+        button.setAttribute("data-bs-title", "Copied!");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -382,7 +372,7 @@ document.addEventListener("click", function (e) {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/sebastiandres\.xyz");
+        var filterRegex = new RegExp("https:\/\/sebastiandres\.xyz\/eng");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
