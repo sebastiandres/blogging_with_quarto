@@ -1215,28 +1215,28 @@
     "href": "blog/2026/2026-08-15-marchetti.html",
     "title": "Marchetti, Jevons and the unfulfilled promise of more personal time",
     "section": "",
-    "text": "En promedio, las personas dedican alrededor de una hora diaria a desplazarse. Esa cifra se mantiene sorprendentemente estable a través de siglos y culturas, ya sean ciudades amuralladas o suburbios con automóvil. Cambian las condiciones, pero no el tiempo que estamos dispuestos a “perder en traslados”. Esa observación se conoce como la constante de Marchetti, por el físico italiano que la popularizó.\nCuando aparece un medio de transporte más rápido, no usamos el tiempo ahorrado en otra cosa. Lo gastamos en distancia. Nos vamos a vivir más lejos, donde la vivienda es más barata, hasta volver a llenar la hora. El tranvía, el automóvil y el metro no nos regalaron tiempo libre: nos dieron ciudades más grandes."
+    "text": "On average, people spend about an hour a day commuting. That figure stays surprisingly stable across centuries and cultures, whether in walled cities or car-based suburbs. Conditions change, but not the time we are willing to “lose in transit”. This observation is known as Marchetti’s constant, after the Italian physicist who popularized it.\nWhen a faster means of transport appears, we don’t spend the saved time on something else. We spend it on distance. We move farther away, where housing is cheaper, until the hour is full again. The tram, the car and the subway didn’t give us free time: they gave us bigger cities."
   },
   {
-    "objectID": "blog/2026/2026-08-15-marchetti.html#lo-mismo-pero-con-código",
-    "href": "blog/2026/2026-08-15-marchetti.html#lo-mismo-pero-con-código",
+    "objectID": "blog/2026/2026-08-15-marchetti.html#the-same-but-with-code",
+    "href": "blog/2026/2026-08-15-marchetti.html#the-same-but-with-code",
     "title": "Marchetti, Jevons and the unfulfilled promise of more personal time",
-    "section": "Lo mismo, pero con código",
-    "text": "Lo mismo, pero con código\nSospecho que esto mismo se repite con la productividad. El computador, los lenguajes de alto nivel, las automatizaciones y ahora la inteligencia artificial redujeron de forma brutal el costo de producir una unidad de trabajo. Ninguno de ellos redujo la jornada. Lo que hicieron fue aumentar las expectativas de lo que era posible entregar en una jornada.\nEste fenómeno también tiene nombre: la paradoja de Jevons. Cuando el uso de un recurso se vuelve más eficiente, el consumo total del recurso aumenta en lugar de disminuir. Watt hizo la máquina de vapor mucho más eficiente y el Reino Unido terminó quemando más carbón, no menos."
+    "section": "The same, but with code",
+    "text": "The same, but with code\nI suspect the same thing happens with productivity. The computer, high-level languages, automation and now artificial intelligence have drastically reduced the cost of producing a unit of work. None of them shortened the workday. What they did was raise expectations of what could be delivered in a workday.\nThis phenomenon also has a name: Jevons’ paradox. When the use of a resource becomes more efficient, its total consumption increases instead of decreasing. Watt made the steam engine much more efficient and the United Kingdom ended up burning more coal, not less."
   },
   {
-    "objectID": "blog/2026/2026-08-15-marchetti.html#el-problema",
-    "href": "blog/2026/2026-08-15-marchetti.html#el-problema",
+    "objectID": "blog/2026/2026-08-15-marchetti.html#the-problem",
+    "href": "blog/2026/2026-08-15-marchetti.html#the-problem",
     "title": "Marchetti, Jevons and the unfulfilled promise of more personal time",
-    "section": "El problema",
-    "text": "El problema\nUn sistema que opera siempre al tope no tiene holgura. Y sin holgura, una perturbación no puede amortiguarse y la absorbes tú.\nUna falla en el metro convierte un viaje de quince minutos en una hora, porque los medios alternativos no son igual de eficientes. Nos mudamos lejos apostando a que el sistema rápido funciona todos los días… y nunca es así.\nY cuando se acaban los créditos o el modelo está saturado, el código que ibas a terminar antes de almorzar te vuelve a tomar la tarde completa. Porque también ahí nos mudamos lejos: aceptamos alcances que solo son razonables si la herramienta rinde al máximo."
+    "section": "The problem",
+    "text": "The problem\nA system that always runs at full capacity has no slack. And without slack, a disturbance can’t be absorbed, so you absorb it yourself.\nA failure on the subway turns a fifteen-minute trip into an hour, because the alternatives aren’t as efficient. We move far away betting that the fast system works every day… and it never does.\nAnd when the credits run out or the model is saturated, the code you were going to finish before lunch takes up the whole afternoon again. Because we also move far away there: we accept scopes that are only reasonable if the tool performs at its maximum."
   },
   {
-    "objectID": "blog/2026/2026-08-15-marchetti.html#y-entonces",
-    "href": "blog/2026/2026-08-15-marchetti.html#y-entonces",
+    "objectID": "blog/2026/2026-08-15-marchetti.html#so-what",
+    "href": "blog/2026/2026-08-15-marchetti.html#so-what",
     "title": "Marchetti, Jevons and the unfulfilled promise of more personal time",
-    "section": "¿Y entonces?",
-    "text": "¿Y entonces?\nQue algo se pueda hacer en quince minutos con la mejor herramienta no significa que debas comprometer quince minutos. El compromiso debería considerar el caso degradado, no el óptimo. El sistema no generará holgura para ti: tienes que producirla tú mismo.\nConsidera crear un plan B (y otro plan C, y quizás hasta un plan D) y cuál es su impacto en tus tareas. Puede ser fácil cambiarse de Claude a Gemini o ChatGPT, pero ¿qué pasa si lo que falla es tu conexión a internet? Ahí está la resiliencia. Y considera siempre andar con zapatos cómodos para caminar ;D"
+    "section": "So what?",
+    "text": "So what?\nThat something can be done in fifteen minutes with the best tool doesn’t mean you should commit fifteen minutes. The commitment should consider the degraded case, not the optimal one. The system won’t generate slack for you: you have to produce it yourself.\nConsider making a plan B (and a plan C, and maybe even a plan D) and what each one does to your tasks. It may be easy to switch from Claude to Gemini or ChatGPT, but what if what fails is your internet connection? That is where resilience comes in. And always consider wearing comfortable shoes for walking ;D"
   },
   {
     "objectID": "pages/about.html",
