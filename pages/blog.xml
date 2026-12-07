@@ -20,21 +20,21 @@
 
 
 
-<p>Partiré con una confesión. Pensé que comprendía el concepto de embeddings porque había visto el ejemplo clásico de “rey + hombre - mujer = reina”.</p>
+<p>Partiré con una confesión. Pensé que comprendía el concepto de embeddings porque había visto el ejemplo clásico de “king + (man - woman) = queen”.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="./images/embeddings_queen_1.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Queen = King + Man - Woman (Imagen de @akshay_pachaar)"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_queen_1.webp" class="img-fluid figure-img" style="width:50.0%" alt="Queen = King + Man - Woman (Imagen de @akshay_pachaar)"></a></p>
 <figcaption>Queen = King + Man - Woman (Imagen de <span class="citation" data-cites="akshay_pachaar">@akshay_pachaar</span>)</figcaption>
 </figure>
 </div>
-<p>Y por mis estudios me tocó trabajar harto con <img src="https://latex.codecogs.com/png.latex?R%5En">, así que pensaba (ilusamente) que podía entender cómo podían funcionar los embeddings.</p>
-<p>ja. doble ja. <img src="https://latex.codecogs.com/png.latex?(%5Ctextrm%7Bja%7D)%5En">.<br>
+<p>Por mis estudios me tocó trabajar harto con <img src="https://latex.codecogs.com/png.latex?R%5En">, así que tenía una buena intuición de cómo funcionaban los embeddings.</p>
+<p><img src="https://latex.codecogs.com/png.latex?ja">. doble <img src="https://latex.codecogs.com/png.latex?ja">. <img src="https://latex.codecogs.com/png.latex?(ja)%5En">.<br>
 Sweet summer child.</p>
-<p>Últimamente he estado estudiando un poco más sobre los embeddings, y hay varias cosas que no comprendía del todo y que me hubiera gustado que me hubieran explicado mejor.</p>
+<p>Últimamente he estado estudiando un poco más sobre los embeddings, y hay varias cosas que me hubiera gustado que me hubieran explicado mejor.</p>
 <section id="rn-se-comporta-extraño-y-está-vacío-en-altas-dimensiones" class="level2">
 <h2 class="anchored" data-anchor-id="rn-se-comporta-extraño-y-está-vacío-en-altas-dimensiones"><img src="https://latex.codecogs.com/png.latex?R%5En"> se comporta extraño y está vacío en altas dimensiones</h2>
-<p>Imagina 2 vectores aleatorios, en <img src="https://latex.codecogs.com/png.latex?R%5E2"> o <img src="https://latex.codecogs.com/png.latex?R%5E3">. Lo más probable es que no sean perpendiculares, ¿verdad? La perpendicularidad es excepcional en dos y tres dimensiones. Sin embargo, pero es lo más común en <img src="https://latex.codecogs.com/png.latex?R%5En">. ¿No me creen? ¡Es muy fácil de comprobar!</p>
-<div id="0bffb463" class="cell" data-execution_count="1">
+<p>Imagina 2 vectores aleatorios, en <img src="https://latex.codecogs.com/png.latex?R%5E2"> o <img src="https://latex.codecogs.com/png.latex?R%5E3">. Lo más probable es que no sean perpendiculares, ¿verdad? La perpendicularidad entre vectores es algo excepcional en dos y tres dimensiones. Sin embargo, es lo más común en <img src="https://latex.codecogs.com/png.latex?R%5En">. ¿No me creen? ¡Es muy fácil de comprobar!</p>
+<div id="129c0cba" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
@@ -98,7 +98,7 @@ font-style: inherit;">"</span>)</span>
 background-color: null;
 font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
 background-color: null;
-font-style: inherit;">f"angulo: </span><span class="sc" style="color: #5E5E5E;
+font-style: inherit;">f"ángulo: </span><span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">{</span>angle_deg<span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -106,12 +106,12 @@ font-style: inherit;">:.2f}</span><span class="ss" style="color: #20794D;
 background-color: null;
 font-style: inherit;"> deg"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Producto punto: 0.0356
-angulo: 87.96 deg</code></pre>
+<pre><code>Producto punto: 0.0105
+ángulo: 89.40 deg</code></pre>
 </div>
 </div>
-<p>Si ejecutas ese script de Python, la mayor parte del tiempo te dará un resultado entre <img src="https://latex.codecogs.com/png.latex?88"> y <img src="https://latex.codecogs.com/png.latex?92"> grados. O sea, que son casi casi perpendiculares.</p>
-<p>Podemos hacer este experimento en espacios de distinto tamaño y muchos vectores aleatorios y vas a terminar con el siguiente gráfico:</p>
+<p>Si ejecutas ese script de Python, la mayor parte del tiempo te dará un resultado entre <img src="https://latex.codecogs.com/png.latex?87"> y <img src="https://latex.codecogs.com/png.latex?93"> grados. O sea, que son casi casi perpendiculares.</p>
+<p>Podemos hacer este experimento en espacios de distinto tamaño y muchos vectores aleatorios y terminar con el siguiente gráfico:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="./images/embeddings_graph_histogramas.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Histogramas de ángulos entre 1000 vectores aleatorios en cada dimensión"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_graph_histogramas.png" class="img-fluid figure-img" alt="Histogramas de ángulos entre 1000 vectores aleatorios en cada dimensión"></a></p>
@@ -120,30 +120,30 @@ angulo: 87.96 deg</code></pre>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./images/embeddings_graph_teoria.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="La teoría lo justifica: el producto punto de los vectores aleatorios disminuye con la dimensión"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_graph_teoria.png" class="img-fluid figure-img" alt="La teoría lo justifica: el producto punto de los vectores aleatorios disminuye con la dimensión"></a></p>
-<figcaption>La teoría lo justifica: el producto punto de los vectores aleatorios disminuye con la dimensión</figcaption>
+<p><a href="./images/embeddings_graph_teoria.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="La teoría lo justifica: la dispersión del producto punto de los vectores aleatorios disminuye con la dimensión"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_graph_teoria.png" class="img-fluid figure-img" alt="La teoría lo justifica: la dispersión del producto punto de los vectores aleatorios disminuye con la dimensión"></a></p>
+<figcaption>La teoría lo justifica: la dispersión del producto punto de los vectores aleatorios disminuye con la dimensión</figcaption>
 </figure>
 </div>
-<p>Esto es super contraintuitivo. Para que 2 vectores unitarios sean perpendiculares, su producto punto debe ser cero. Pero si son aleatorios, ¿porqué se debería cumplir la relación <img src="https://latex.codecogs.com/png.latex?x_1%20y_1%20+%20%E2%80%A6%20+%20x_n%20y_n%20=%200">?</p>
-<p><strong>¿Porqué es importante esto?</strong></p>
+<p>Esto es super contraintuitivo. Para que 2 vectores unitarios sean perpendiculares, su producto punto debe ser cero. Pero si son aleatorios, ¿por qué se debería cumplir la relación <img src="https://latex.codecogs.com/png.latex?x_1%20y_1%20+%20%E2%80%A6%20+%20x_n%20y_n%20=%200">?</p>
+<p><strong>¿Por qué es importante esto?</strong></p>
 <p><strong>Porque si los vectores de embeddings asociados a 2 palabras no tienen producto cero (no son perpendiculares), significa que sí tienen “algo” en común. Lo “normal” en <img src="https://latex.codecogs.com/png.latex?R%5En"> es que sean perpendiculares!</strong></p>
-<p>Si consideramos un embedding conocido, el GloBe de dimensión 300, podemos tomar 1000 palabras al azar y comparar con el comportamiento de vectores aleatorios. Tal como esperaríamos, son bastante distintos.</p>
+<p>Si consideramos un embedding conocido, el GloVe de dimensión 300, podemos tomar 1000 palabras al azar y comparar con el comportamiento de vectores aleatorios. Tal como esperaríamos, son bastante distintos.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./images/embeddings_globe_angles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Globe Angles"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_globe_angles.png" class="img-fluid figure-img" alt="Globe Angles"></a></p>
-<figcaption>Globe Angles</figcaption>
+<p><a href="./images/embeddings_globe_angles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="GloVe Angles"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_globe_angles.png" class="img-fluid figure-img" alt="GloVe Angles"></a></p>
+<figcaption>GloVe Angles</figcaption>
 </figure>
 </div>
 <p>De hecho, mirando más en detalle, vemos que ¡los ángulos entre las palabras no son para nada lo que nos esperamos! <img src="https://sebastiandres.xyz/blog/2026/images/embeddings_angles.png" class="img-fluid" alt="Angulos"></p>
-<p>La palabra “man” (hombre) está más cerca de “woman” (mujer) que de “men” (hombres). La palabra “starfish” (estrella de mar) está alejada de todas las otras palabras.</p>
+<p>La palabra “man” (hombre) está más cerca de “woman” (mujer) que de “men” (hombres). Los ángulos van entre 45 y 80 grados para palabras que podríamos considerar relacionadas. La palabra “starfish” (estrella de mar) está alejada de todas las otras palabras (ángulo entre 89 y 99 grados).</p>
 </section>
 <section id="direcciones-significados" class="level2">
 <h2 class="anchored" data-anchor-id="direcciones-significados">Direcciones = Significados</h2>
 <p>Lo otro que no entendía muy bien era que en realidad en los embeddings las direcciones se pueden interpretar como “agregar un cierto significado”. Creo que esto se explica mejor con las siguientes imágenes que saqué del libro Speech and Language Processing, de Dan Jurafsky and James H. Martin. Las imágenes son “la mejor representación 2D” de los vector embeddings de alta dimensionalidad.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./images/embeddings_cs224n_1a.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="La dirección vertical captura la dimensión de género másculino-feminino"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_cs224n_1a.png" class="img-fluid figure-img" alt="La dirección vertical captura la dimensión de género másculino-feminino"></a></p>
-<figcaption>La dirección vertical captura la dimensión de género másculino-feminino</figcaption>
+<p><a href="./images/embeddings_cs224n_1a.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="La dirección vertical captura la dimensión de género masculino-femenino"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_cs224n_1a.png" class="img-fluid figure-img" alt="La dirección vertical captura la dimensión de género masculino-femenino"></a></p>
+<figcaption>La dirección vertical captura la dimensión de género masculino-femenino</figcaption>
 </figure>
 </div>
 <p>¡Y esto no acaba aquí! Para una palabra existen muchas direcciones. Un buen ejemplo también (en inglés) son los comparativos y superlativos, que tienen claras direcciones.</p>
@@ -153,28 +153,27 @@ angulo: 87.96 deg</code></pre>
 <figcaption>Adjetivos, comparativos y superlativos</figcaption>
 </figure>
 </div>
-<p>Volviendo a nuestras palabras habituales y el embedding GloBe:</p>
+<p>Volviendo a nuestras palabras habituales y el embedding GloVe:</p>
 <ul>
-<li>¿Existe una dirección de “género”? El ángulo entre el vector “king-queen” y el vector “man - woman” es de 66.38 grados. ¡Yo esperaba que este valor fuera mayor!</li>
-<li>¿Existe una dirección de “realeza”? El ángulo entre el vector “king-man” y el vector “queen - woman” es de 47.05 grados. No son tan “paralelos” como las ilustraciones anteriores nos hacen creer (pero es mayor que el azar u otros pares de palabras).</li>
+<li>¿Existe una dirección de “género”? El ángulo entre el vector “king-queen” y el vector “man - woman” es de 66.38 grados. ¡Yo esperaba que este valor fuera menor (que estuvieran más alineados)!</li>
+<li>¿Existe una dirección de “realeza”? El ángulo entre el vector “king-man” y el vector “queen - woman” es de 47.05 grados. No son tan “paralelos” como las ilustraciones anteriores nos hacen creer (pero están más alineados que otros pares de palabras no relacionados o el simple azar).</li>
 </ul>
 <p>Otro aspecto fascinante es que las palabras no están estáticas, y su significado puede ir cambiando con el tiempo. Los embeddings solo capturarán esto si los textos con los que los alimentan así las han utilizado.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="./images/embeddings_cs224n_2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Derivaciones linguísticas"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_cs224n_2.png" class="img-fluid figure-img" alt="Derivaciones linguísticas"></a></p>
-<figcaption>Derivaciones linguísticas</figcaption>
+<p><a href="./images/embeddings_cs224n_2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Derivaciones lingüísticas"><img src="https://sebastiandres.xyz/blog/2026/images/embeddings_cs224n_2.png" class="img-fluid figure-img" alt="Derivaciones lingüísticas"></a></p>
+<figcaption>Derivaciones lingüísticas</figcaption>
 </figure>
 </div>
-<p>Haciendo una analogía, en Chile tenemos la palabra “choro” para el molusco bivalbo, que pasó a la jerga delictual como ladrón, luego por extensión a valiente, y hoy significa “genial” o “atrevido”.</p>
+<p>Haciendo una analogía, en Chile tenemos la palabra “choro” para el molusco bivalvo, que pasó a la jerga delictual como ladrón, luego por extensión a valiente, y hoy significa “genial” o “atrevido”.</p>
 <p><strong>¿Qué es lo relevante acá?</strong></p>
-<p>En estas representaciones en 2d, solo se pueden ilustrar el comportamiento de ciertas familias de palabras, porque a lo más tendremos 2 direcciones perpendiculares. En <img src="https://latex.codecogs.com/png.latex?R%5En"> por lógica, tendremos <img src="https://latex.codecogs.com/png.latex?n"> direcciones perpendiculares. Pero aquí viene lo increíble. Pero en realidad <img src="https://latex.codecogs.com/png.latex?R%5En"> es tan grande que la cantidad de casi perpendicularidad (casi ortogonalidad) crece de manera exponencial. Esto me revienta la cabeza siempre. Pero veámoslo de la siguiente manera.</p>
-<p>En <img src="https://latex.codecogs.com/png.latex?R%5E12">, es decir con <img src="https://latex.codecogs.com/png.latex?n=12">, es posible crear 13 vectores que son casi perpendiculares: todos tienen ángulos entre 85 y 95 grados entre ellos. ¿No me creen? Acá hay uno de esos conjuntos:</p>
+<p>En estas representaciones en 2d, solo se pueden ilustrar el comportamiento de ciertas familias de palabras, porque a lo más tendremos 2 direcciones perpendiculares. En <img src="https://latex.codecogs.com/png.latex?R%5En"> por lógica, tendremos <img src="https://latex.codecogs.com/png.latex?n"> direcciones perpendiculares. Pero aquí viene lo increíble. Pero en realidad <img src="https://latex.codecogs.com/png.latex?R%5En"> es tan grande que la cantidad de <em>casi perpendicularidad</em> (casi ortogonalidad) crece de manera exponencial. Sí, leíste bien, exponencial. Esto me revienta la cabeza siempre. Pero veámoslo de la siguiente manera.</p>
+<p>Ya en <img src="https://latex.codecogs.com/png.latex?R%5E%7B12%7D">, es decir con <img src="https://latex.codecogs.com/png.latex?n=12">, es posible crear 13 vectores que son casi perpendiculares: todos tienen ángulos entre 85 y 95 grados entre ellos. ¿No me creen? Acá hay uno de esos conjuntos:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign%7D%0Ax_1%20&amp;=%20(-0.000,%20+0.000,%20+0.000,%20+0.000,%20-1.000,%20-0.000,%20-0.000,%20+0.000,%20-0.000,%20+0.000,%20+0.000,%20+0.000)%20%5C%5C%0Ax_2%20&amp;=%20(-0.018,%20+0.144,%20-0.019,%20+0.019,%20+0.083,%20+0.009,%20-0.020,%20-0.060,%20+0.166,%20-0.019,%20+0.097,%20-0.964)%20%5C%5C%0Ax_3%20&amp;=%20(+0.237,%20-0.002,%20-0.092,%20+0.349,%20+0.083,%20-0.153,%20-0.033,%20+0.431,%20-0.445,%20+0.626,%20+0.084,%20-0.010)%20%5C%5C%0Ax_4%20&amp;=%20(-0.209,%20+0.095,%20+0.056,%20-0.023,%20+0.083,%20+0.384,%20+0.127,%20+0.100,%20-0.707,%20-0.512,%20-0.030,%20-0.010)%20%5C%5C%0Ax_5%20&amp;=%20(+0.215,%20-0.601,%20-0.251,%20-0.440,%20+0.083,%20-0.136,%20+0.501,%20-0.211,%20-0.078,%20+0.053,%20+0.072,%20-0.010)%20%5C%5C%0Ax_6%20&amp;=%20(+0.138,%20+0.024,%20-0.030,%20-0.045,%20+0.083,%20-0.184,%20-0.167,%20-0.004,%20+0.046,%20-0.066,%20-0.950,%20+0.010)%20%5C%5C%0Ax_7%20&amp;=%20(-0.804,%20-0.371,%20+0.272,%20+0.225,%20+0.083,%20-0.051,%20+0.071,%20+0.029,%20+0.185,%20+0.185,%20-0.055,%20+0.071)%20%5C%5C%0Ax_8%20&amp;=%20(+0.339,%20-0.024,%20+0.865,%20-0.205,%20+0.083,%20-0.089,%20-0.178,%20-0.079,%20+0.013,%20-0.020,%20+0.178,%20+0.091)%20%5C%5C%0Ax_9%20&amp;=%20(+0.083,%20-0.348,%20-0.334,%20+0.167,%20+0.083,%20-0.172,%20-0.653,%20+0.066,%20+0.102,%20-0.404,%20+0.283,%20+0.112)%20%5C%5C%0Ax_%7B10%7D%20&amp;=%20(+0.187,%20-0.030,%20-0.109,%20+0.062,%20+0.083,%20+0.860,%20-0.077,%20-0.105,%20+0.318,%20+0.245,%20-0.031,%20+0.152)%20%5C%5C%0Ax_%7B11%7D%20&amp;=%20(-0.243,%20+0.430,%20-0.182,%20-0.652,%20+0.083,%20-0.089,%20-0.062,%20+0.431,%20+0.194,%20+0.086,%20+0.139,%20+0.173)%20%5C%5C%0Ax_%7B12%7D%20&amp;=%20(-0.125,%20+0.425,%20-0.169,%20+0.087,%20+0.083,%20-0.210,%20-0.066,%20-0.775,%20-0.167,%20+0.177,%20+0.126,%20+0.193)%20%5C%5C%0Ax_%7B13%7D%20&amp;=%20(+0.200,%20+0.258,%20-0.006,%20+0.457,%20+0.083,%20-0.169,%20+0.557,%20+0.178,%20+0.371,%20-0.354,%20+0.088,%20+0.193)%0A%5Cend%7Balign%7D%0A"></p>
-<p>Hmmm</p>
 <p><strong>¿Y por qué debería importarnos esto?</strong></p>
-<p>En un embeding de 1024 ó 5024 dimensiones existen muchas más direcciones <em>casi perpendiculares</em>, lo que da “espacio” a que se puedan aprender muchas sutilidades del lenguaje usando estas direcciones. La cantidad de direcciones <em>casi-perpendiculares</em> crece como <img src="https://latex.codecogs.com/png.latex?%5Ce%5E%7B%5Cepsilon%20n%7D"> donde <img src="https://latex.codecogs.com/png.latex?n"> es la dimensión del espacio y <img src="https://latex.codecogs.com/png.latex?%5Cepsilon"> es proporcional al angulo de tolerancia a la ortogonalidad.</p>
+<p>En un embedding de 1024 ó 4096 dimensiones existen muchas más direcciones <em>casi perpendiculares</em>, lo que da “espacio” a que se puedan aprender muchas sutilidades del lenguaje usando estas direcciones. La cantidad de direcciones <em>casi-perpendiculares</em> crece como <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Be%7D%5E%7Bc%5C,%5Cepsilon%5E2%20n%7D"> donde <img src="https://latex.codecogs.com/png.latex?n"> es la dimensión del espacio, <img src="https://latex.codecogs.com/png.latex?%5Cepsilon"> es la tolerancia sobre el coseno del ángulo (el producto punto de vectores unitarios) y <img src="https://latex.codecogs.com/png.latex?c%3E0"> es una constante.</p>
 <p>El resultado de lo anterior es que la cantidad de “matices” o “sutilidades” del lenguaje no está limitado al tamaño <img src="https://latex.codecogs.com/png.latex?n"> del espacio <img src="https://latex.codecogs.com/png.latex?R%5En">, sino que es mucho, mucho mayor.</p>
-<p>Esa es la razón de porqué no ha sido necesario aumentar el tamaño del espacio de los embeddings con la misma urgencia que el resto de los parámetros de los LLMs. En altas dimensiones, hay suficiente espacio para almacenar todas las palabras (o tokens) de todos los idiomas, y ¡que haya aún suficiente espacio entre ellos para que se puedan ordenar!</p>
+<p>Personalmente creo (y aquí hay un salto de fé) que lo anterior permite entender por qué no ha sido necesario aumentar el tamaño del espacio de los embeddings con la misma urgencia que el resto de los parámetros de los LLMs. En altas dimensiones, hay suficiente espacio para almacenar todas las palabras (o tokens) de todos los idiomas, y ¡que haya aún suficiente espacio entre ellos para que se puedan ordenar! Un espacio de dimensión 5000 es suficiente para contener todas las palabras (o tokens) de todos los idiomas del mundo.</p>
 <p><img src="https://latex.codecogs.com/png.latex?wow">. Doble <img src="https://latex.codecogs.com/png.latex?wow">. <img src="https://latex.codecogs.com/png.latex?(wow)%5En"></p>
 </section>
 <section id="referencias-y-recomendaciones" class="level2">

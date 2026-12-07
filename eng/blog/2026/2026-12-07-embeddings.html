@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -44,6 +79,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-442c2dc775672f77f383292e288ce91d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,6 +122,35 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 <link rel="alternate" hreflang="en" href="https://sebastiandres.xyz/en/">
 <link rel="alternate" hreflang="x-default" href="https://sebastiandres.xyz/">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -180,8 +247,16 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#rn-behaves-strangely-and-is-empty-in-high-dimensions" id="toc-rn-behaves-strangely-and-is-empty-in-high-dimensions" class="nav-link active" data-scroll-target="#rn-behaves-strangely-and-is-empty-in-high-dimensions"><span class="math inline">\(R^n\)</span> behaves strangely and is empty in high dimensions</a></li>
+  <li><a href="#directions-meanings" id="toc-directions-meanings" class="nav-link" data-scroll-target="#directions-meanings">Directions = Meanings</a></li>
+  <li><a href="#references-and-recommendations" id="toc-references-and-recommendations" class="nav-link" data-scroll-target="#references-and-recommendations">References and recommendations:</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -221,8 +296,128 @@ gtag('config', 'G-HG9BYLK8FC', { 'anonymize_ip': true});
 </header>
 
 
+<p>I’ll start with a confession. I thought I understood embeddings because I had seen the classic example “king + (man - woman) = queen”.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_queen_1.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Queen = King + Man - Woman (Image by @akshay_pachaar)"><img src="./images/embeddings_queen_1.webp" class="img-fluid figure-img" style="width:50.0%" alt="Queen = King + Man - Woman (Image by @akshay_pachaar)"></a></p>
+<figcaption>Queen = King + Man - Woman (Image by <span class="citation" data-cites="akshay_pachaar">@akshay_pachaar</span>)</figcaption>
+</figure>
+</div>
+<p>From my studies I spent a lot of time working with <span class="math inline">\(R^n\)</span>, so I had a good intuition for how embeddings work.</p>
+<p><span class="math inline">\(yes\)</span>. Double <span class="math inline">\(yes\)</span>. <span class="math inline">\((yes)^n\)</span>. Sweet summer child.</p>
+<p>Lately I have been studying embeddings a bit more, and there are several things I wish someone had explained to me better.</p>
+<section id="rn-behaves-strangely-and-is-empty-in-high-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="rn-behaves-strangely-and-is-empty-in-high-dimensions"><span class="math inline">\(R^n\)</span> behaves strangely and is empty in high dimensions</h2>
+<p>Imagine 2 random vectors in <span class="math inline">\(R^2\)</span> or <span class="math inline">\(R^3\)</span>. Most likely they are not perpendicular, right? Perpendicularity between vectors is exceptional in two and three dimensions. However, in <span class="math inline">\(R^n\)</span> it is the most common case. Don’t believe me? It’s very easy to check!</p>
+<div id="cab84f3b" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">1024</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.random.randn(n)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x <span class="op">/</span> np.linalg.norm(x, <span class="dv">2</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.random.randn(n)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> y <span class="op">/</span> np.linalg.norm(y, <span class="dv">2</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>dot_prod <span class="op">=</span> np.dot(x, y)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip to [-1, 1] so numerical errors don't produce NaN</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>angle_rad <span class="op">=</span> np.arccos(np.clip(dot_prod, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.0</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>angle_deg <span class="op">=</span> np.degrees(angle_rad)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Dot product: </span><span class="sc">{</span>dot_prod<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"angle: </span><span class="sc">{</span>angle_deg<span class="sc">:.2f}</span><span class="ss"> deg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dot product: -0.0207
+angle: 91.19 deg</code></pre>
+</div>
+</div>
+<p>If you run that Python script, most of the time it will give a result between <span class="math inline">\(87\)</span> and <span class="math inline">\(93\)</span> degrees. In other words, they are almost perpendicular.</p>
+<p>We can run this experiment in spaces of different sizes with many random vectors and end up with the following plots:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_graph_histogramas.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Histograms of angles between 1,000 random vectors in each dimension"><img src="./images/embeddings_graph_histogramas.png" class="img-fluid figure-img" alt="Histograms of angles between 1,000 random vectors in each dimension"></a></p>
+<figcaption>Histograms of angles between 1,000 random vectors in each dimension</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_graph_teoria.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The theory justifies it: the spread of the dot product of random vectors decreases with the dimension"><img src="./images/embeddings_graph_teoria.png" class="img-fluid figure-img" alt="The theory justifies it: the spread of the dot product of random vectors decreases with the dimension"></a></p>
+<figcaption>The theory justifies it: the spread of the dot product of random vectors decreases with the dimension</figcaption>
+</figure>
+</div>
+<p>This is super counterintuitive. For two unit vectors to be perpendicular, their dot product must be zero. But if they are random, why should the relation <span class="math inline">\(x_1 y_1 + … + x_n y_n = 0\)</span> hold?</p>
+<p><strong>Why does this matter?</strong></p>
+<p><strong>Because if the embedding vectors of 2 words do not have zero dot product (they are not perpendicular), it means they do have “something” in common. The “normal” situation in <span class="math inline">\(R^n\)</span> is for them to be perpendicular!</strong></p>
+<p>If we take a well-known embedding, GloVe with 300 dimensions, we can pick 1,000 random words and compare them with the behavior of random vectors. As we would expect, they are quite different.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_globe_angles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="GloVe Angles"><img src="./images/embeddings_globe_angles.png" class="img-fluid figure-img" alt="GloVe Angles"></a></p>
+<figcaption>GloVe Angles</figcaption>
+</figure>
+</div>
+<p>Looking more closely, we see that the angles between words are not at all what we expected! <img src="./images/embeddings_angles.png" class="img-fluid" alt="Angles"></p>
+<p>The word “man” is closer to “woman” than to “men”. Angles range between 45 and 80 degrees for words we would consider related. The word “starfish” is far from all the other words (angle between 89 and 99 degrees).</p>
+</section>
+<section id="directions-meanings" class="level2">
+<h2 class="anchored" data-anchor-id="directions-meanings">Directions = Meanings</h2>
+<p>Another thing I did not understand very well is that in embeddings, directions can be interpreted as “adding a certain meaning.” I think this is best explained with the following images, which I took from the book Speech and Language Processing by Dan Jurafsky and James H. Martin. The images are “the best 2D representation” of high-dimensional embedding vectors.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_cs224n_1a.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="The vertical direction captures the male-female gender dimension"><img src="./images/embeddings_cs224n_1a.png" class="img-fluid figure-img" alt="The vertical direction captures the male-female gender dimension"></a></p>
+<figcaption>The vertical direction captures the male-female gender dimension</figcaption>
+</figure>
+</div>
+<p>And this is not the end of it! A single word has many directions. A good example is comparatives and superlatives, which have clear directions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_cs224n_1b.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Adjectives, comparatives and superlatives"><img src="./images/embeddings_cs224n_1b.png" class="img-fluid figure-img" alt="Adjectives, comparatives and superlatives"></a></p>
+<figcaption>Adjectives, comparatives and superlatives</figcaption>
+</figure>
+</div>
+<p>Back to our usual words and the GloVe embedding:</p>
+<ul>
+<li>Is there a “gender” direction? The angle between the vector “king-queen” and the vector “man - woman” is 66.38 degrees. I expected this value to be smaller (that they would be more aligned)!</li>
+<li>Is there a “royalty” direction? The angle between the vector “king-man” and the vector “queen - woman” is 47.05 degrees. They are not as “parallel” as the earlier illustrations make us believe (but they are more aligned than other unrelated word pairs or pure chance).</li>
+</ul>
+<p>Another fascinating aspect is that words are not static, and their meaning can change over time. Embeddings will only capture this if the texts they are trained on used the words that way.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="./images/embeddings_cs224n_2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Linguistic derivations"><img src="./images/embeddings_cs224n_2.png" class="img-fluid figure-img" alt="Linguistic derivations"></a></p>
+<figcaption>Linguistic derivations</figcaption>
+</figure>
+</div>
+<p>By way of analogy, in Chile we have the word “choro” for the bivalve mollusk, which passed into criminal slang as thief, then by extension to brave, and today means “awesome” or “daring.”</p>
+<p><strong>What is relevant here?</strong></p>
+<p>In these 2D representations, we can only illustrate the behavior of certain families of words, because at most we will have 2 perpendicular directions. In <span class="math inline">\(R^n\)</span>, by logic, we will have <span class="math inline">\(n\)</span> perpendicular directions. But here is the amazing part. <span class="math inline">\(R^n\)</span> is so large that the number of <em>nearly perpendicular</em> directions (near orthogonality) grows exponentially. Yes, you read that right, exponentially. This always blows my mind. But let’s look at it this way.</p>
+<p>Already in <span class="math inline">\(R^{12}\)</span>, that is with <span class="math inline">\(n=12\)</span>, it is possible to create 13 vectors that are nearly perpendicular: all of them have angles between 85 and 95 degrees between each other. Don’t believe me? Here is one of those sets:</p>
+<p><span class="math display">\[
+\begin{align}
+x_1 &amp;= (-0.000, +0.000, +0.000, +0.000, -1.000, -0.000, -0.000, +0.000, -0.000, +0.000, +0.000, +0.000) \\
+x_2 &amp;= (-0.018, +0.144, -0.019, +0.019, +0.083, +0.009, -0.020, -0.060, +0.166, -0.019, +0.097, -0.964) \\
+x_3 &amp;= (+0.237, -0.002, -0.092, +0.349, +0.083, -0.153, -0.033, +0.431, -0.445, +0.626, +0.084, -0.010) \\
+x_4 &amp;= (-0.209, +0.095, +0.056, -0.023, +0.083, +0.384, +0.127, +0.100, -0.707, -0.512, -0.030, -0.010) \\
+x_5 &amp;= (+0.215, -0.601, -0.251, -0.440, +0.083, -0.136, +0.501, -0.211, -0.078, +0.053, +0.072, -0.010) \\
+x_6 &amp;= (+0.138, +0.024, -0.030, -0.045, +0.083, -0.184, -0.167, -0.004, +0.046, -0.066, -0.950, +0.010) \\
+x_7 &amp;= (-0.804, -0.371, +0.272, +0.225, +0.083, -0.051, +0.071, +0.029, +0.185, +0.185, -0.055, +0.071) \\
+x_8 &amp;= (+0.339, -0.024, +0.865, -0.205, +0.083, -0.089, -0.178, -0.079, +0.013, -0.020, +0.178, +0.091) \\
+x_9 &amp;= (+0.083, -0.348, -0.334, +0.167, +0.083, -0.172, -0.653, +0.066, +0.102, -0.404, +0.283, +0.112) \\
+x_{10} &amp;= (+0.187, -0.030, -0.109, +0.062, +0.083, +0.860, -0.077, -0.105, +0.318, +0.245, -0.031, +0.152) \\
+x_{11} &amp;= (-0.243, +0.430, -0.182, -0.652, +0.083, -0.089, -0.062, +0.431, +0.194, +0.086, +0.139, +0.173) \\
+x_{12} &amp;= (-0.125, +0.425, -0.169, +0.087, +0.083, -0.210, -0.066, -0.775, -0.167, +0.177, +0.126, +0.193) \\
+x_{13} &amp;= (+0.200, +0.258, -0.006, +0.457, +0.083, -0.169, +0.557, +0.178, +0.371, -0.354, +0.088, +0.193)
+\end{align}
+\]</span></p>
+<p><strong>And why should we care about this?</strong></p>
+<p>In an embedding of 1024 or 4096 dimensions there are many more <em>nearly perpendicular</em> directions, which gives “room” to learn many subtleties of language using these directions. The number of <em>nearly perpendicular</em> directions grows like <span class="math inline">\(\mathrm{e}^{c\,\epsilon^2 n}\)</span>, where <span class="math inline">\(n\)</span> is the dimension of the space, <span class="math inline">\(\epsilon\)</span> is the tolerance on the cosine of the angle (the dot product of unit vectors), and <span class="math inline">\(c&gt;0\)</span> is a constant.</p>
+<p>The result of all this is that the number of “nuances” or “subtleties” of language is not limited by the size <span class="math inline">\(n\)</span> of the space <span class="math inline">\(R^n\)</span>, but is much, much larger.</p>
+<p>Personally I believe (and here there is a leap of faith) that this helps explain why it has not been necessary to increase the size of embedding spaces with the same urgency as the other parameters of LLMs. In high dimensions there is enough room to store all the words (or tokens) of all languages, and still enough space between them to keep them ordered! A space of dimension 5,000 is enough to contain all the words (or tokens) of all the world’s languages.</p>
+<p><span class="math inline">\(wow\)</span>. Double <span class="math inline">\(wow\)</span>. <span class="math inline">\((wow)^n\)</span></p>
+</section>
+<section id="references-and-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-recommendations">References and recommendations:</h2>
+<ul>
+<li>The course Natural Language Processing with Deep Learning, <a href="https://web.stanford.edu/class/cs224n/">CS224N</a>, and in particular the <a href="https://web.stanford.edu/~jurafsky/slp3/">book by Dan Jurafsky and James H. Martin</a></li>
+<li>The 3Blue1Brown series on <a href="https://www.youtube.com/watch?v=aircAruvnKk&amp;list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi">neural networks and LLMs</a>. Especially <a href="https://www.youtube.com/watch?v=9-Jl0dxWQs8&amp;list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&amp;index=8">“How might LLMs store facts”</a></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -700,6 +895,38 @@ document.addEventListener("click", function (e) {
   });
   </script>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
