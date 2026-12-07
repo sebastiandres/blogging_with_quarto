@@ -128,4 +128,122 @@ $wow$. Doble $wow$. $(wow)^n$
 :::
 
 :::{.content-visible when-profile="eng"}
+I'll start with a confession. I thought I understood embeddings because I had seen the classic example "king + (man - woman) = queen".
+
+![Queen = King + Man - Woman (Image by @akshay_pachaar)](./images/embeddings_queen_1.webp){width=50%}
+
+
+From my studies I spent a lot of time working with $R^n$, so I had a good intuition for how embeddings work.
+
+$yes$. Double $yes$. $(yes)^n$.
+Sweet summer child.
+
+Lately I have been studying embeddings a bit more, and there are several things I wish someone had explained to me better.
+
+## $R^n$ behaves strangely and is empty in high dimensions
+
+Imagine 2 random vectors in $R^2$ or $R^3$. Most likely they are not perpendicular, right? Perpendicularity between vectors is exceptional in two and three dimensions. However, in $R^n$ it is the most common case. Don't believe me? It's very easy to check!
+
+```{python}
+#| code-fold: false
+#| code-summary: "Dot product of aleatory vectors"
+import numpy as np
+n = 1024
+x = np.random.randn(n)
+x = x / np.linalg.norm(x, 2)
+y = np.random.randn(n)
+y = y / np.linalg.norm(y, 2)
+dot_prod = np.dot(x, y)
+# Clip to [-1, 1] so numerical errors don't produce NaN
+angle_rad = np.arccos(np.clip(dot_prod, -1.0, 1.0))
+angle_deg = np.degrees(angle_rad)
+print(f"Dot product: {dot_prod:.4f}")
+print(f"angle: {angle_deg:.2f} deg")
+```
+
+If you run that Python script, most of the time it will give a result between $87$ and $93$ degrees. In other words, they are almost perpendicular.
+
+We can run this experiment in spaces of different sizes with many random vectors and end up with the following plots:
+
+![Histograms of angles between 1,000 random vectors in each dimension](./images/embeddings_graph_histogramas.png)
+
+![The theory justifies it: the spread of the dot product of random vectors decreases with the dimension](./images/embeddings_graph_teoria.png)
+
+This is super counterintuitive. For two unit vectors to be perpendicular, their dot product must be zero. But if they are random, why should the relation $x_1 y_1 + … + x_n y_n = 0$ hold?
+
+**Why does this matter?**
+
+**Because if the embedding vectors of 2 words do not have zero dot product (they are not perpendicular), it means they do have "something" in common. The "normal" situation in $R^n$ is for them to be perpendicular!**
+
+If we take a well-known embedding, GloVe with 300 dimensions, we can pick 1,000 random words and compare them with the behavior of random vectors. As we would expect, they are quite different.
+
+![GloVe Angles](./images/embeddings_globe_angles.png)
+
+Looking more closely, we see that the angles between words are not at all what we expected!
+![Angles](./images/embeddings_angles.png)
+
+The word "man" is closer to "woman" than to "men". Angles range between 45 and 80 degrees for words we would consider related. The word "starfish" is far from all the other words (angle between 89 and 99 degrees).
+
+## Directions = Meanings
+
+Another thing I did not understand very well is that in embeddings, directions can be interpreted as "adding a certain meaning." I think this is best explained with the following images, which I took from the book Speech and Language Processing by Dan Jurafsky and James H. Martin.
+The images are "the best 2D representation" of high-dimensional embedding vectors.
+
+![The vertical direction captures the male-female gender dimension](./images/embeddings_cs224n_1a.png)
+
+And this is not the end of it! A single word has many directions. A good example is comparatives and superlatives, which have clear directions.
+
+![Adjectives, comparatives and superlatives](./images/embeddings_cs224n_1b.png)
+
+Back to our usual words and the GloVe embedding:
+
+* Is there a "gender" direction? The angle between the vector "king-queen" and the vector "man - woman" is 66.38 degrees. I expected this value to be smaller (that they would be more aligned)!
+* Is there a "royalty" direction? The angle between the vector "king-man" and the vector "queen - woman" is 47.05 degrees. They are not as "parallel" as the earlier illustrations make us believe (but they are more aligned than other unrelated word pairs or pure chance).
+
+Another fascinating aspect is that words are not static, and their meaning can change over time. Embeddings will only capture this if the texts they are trained on used the words that way.
+
+![Linguistic derivations](./images/embeddings_cs224n_2.png)
+
+By way of analogy, in Chile we have the word "choro" for the bivalve mollusk, which passed into criminal slang as thief, then by extension to brave, and today means "awesome" or "daring."
+
+**What is relevant here?**
+
+In these 2D representations, we can only illustrate the behavior of certain families of words, because at most we will have 2 perpendicular directions.
+In $R^n$, by logic, we will have $n$ perpendicular directions. But here is the amazing part. $R^n$ is so large that the number of *nearly perpendicular* directions (near orthogonality) grows exponentially. Yes, you read that right, exponentially. This always blows my mind. But let's look at it this way.
+
+Already in $R^{12}$, that is with $n=12$, it is possible to create 13 vectors that are nearly perpendicular: all of them have angles between 85 and 95 degrees between each other.
+Don't believe me? Here is one of those sets:
+
+$$
+\begin{align}
+x_1 &= (-0.000, +0.000, +0.000, +0.000, -1.000, -0.000, -0.000, +0.000, -0.000, +0.000, +0.000, +0.000) \\
+x_2 &= (-0.018, +0.144, -0.019, +0.019, +0.083, +0.009, -0.020, -0.060, +0.166, -0.019, +0.097, -0.964) \\
+x_3 &= (+0.237, -0.002, -0.092, +0.349, +0.083, -0.153, -0.033, +0.431, -0.445, +0.626, +0.084, -0.010) \\
+x_4 &= (-0.209, +0.095, +0.056, -0.023, +0.083, +0.384, +0.127, +0.100, -0.707, -0.512, -0.030, -0.010) \\
+x_5 &= (+0.215, -0.601, -0.251, -0.440, +0.083, -0.136, +0.501, -0.211, -0.078, +0.053, +0.072, -0.010) \\
+x_6 &= (+0.138, +0.024, -0.030, -0.045, +0.083, -0.184, -0.167, -0.004, +0.046, -0.066, -0.950, +0.010) \\
+x_7 &= (-0.804, -0.371, +0.272, +0.225, +0.083, -0.051, +0.071, +0.029, +0.185, +0.185, -0.055, +0.071) \\
+x_8 &= (+0.339, -0.024, +0.865, -0.205, +0.083, -0.089, -0.178, -0.079, +0.013, -0.020, +0.178, +0.091) \\
+x_9 &= (+0.083, -0.348, -0.334, +0.167, +0.083, -0.172, -0.653, +0.066, +0.102, -0.404, +0.283, +0.112) \\
+x_{10} &= (+0.187, -0.030, -0.109, +0.062, +0.083, +0.860, -0.077, -0.105, +0.318, +0.245, -0.031, +0.152) \\
+x_{11} &= (-0.243, +0.430, -0.182, -0.652, +0.083, -0.089, -0.062, +0.431, +0.194, +0.086, +0.139, +0.173) \\
+x_{12} &= (-0.125, +0.425, -0.169, +0.087, +0.083, -0.210, -0.066, -0.775, -0.167, +0.177, +0.126, +0.193) \\
+x_{13} &= (+0.200, +0.258, -0.006, +0.457, +0.083, -0.169, +0.557, +0.178, +0.371, -0.354, +0.088, +0.193)
+\end{align}
+$$
+
+**And why should we care about this?**
+
+In an embedding of 1024 or 4096 dimensions there are many more *nearly perpendicular* directions, which gives "room" to learn many subtleties of language using these directions. The number of *nearly perpendicular* directions grows like $\mathrm{e}^{c\,\epsilon^2 n}$, where $n$ is the dimension of the space, $\epsilon$ is the tolerance on the cosine of the angle (the dot product of unit vectors), and $c>0$ is a constant.
+
+The result of all this is that the number of "nuances" or "subtleties" of language is not limited by the size $n$ of the space $R^n$, but is much, much larger.
+
+Personally I believe (and here there is a leap of faith) that this helps explain why it has not been necessary to increase the size of embedding spaces with the same urgency as the other parameters of LLMs. In high dimensions there is enough room to store all the words (or tokens) of all languages, and still enough space between them to keep them ordered! A space of dimension 5,000 is enough to contain all the words (or tokens) of all the world's languages.
+
+$wow$. Double $wow$. $(wow)^n$
+
+
+## References and recommendations:
+* The course Natural Language Processing with Deep Learning, [CS224N](https://web.stanford.edu/class/cs224n/), and in particular the [book by Dan Jurafsky and James H. Martin](https://web.stanford.edu/~jurafsky/slp3/)
+* The 3Blue1Brown series on [neural networks and LLMs](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi). Especially ["How might LLMs store facts"](https://www.youtube.com/watch?v=9-Jl0dxWQs8&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=8)
 :::

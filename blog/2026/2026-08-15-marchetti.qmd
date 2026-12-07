@@ -5,6 +5,7 @@ date: "2026-08-15"
 categories: [ia, reflexión]
 ---
 
+:::{.content-visible when-profile="esp"}
 En promedio, las personas dedican alrededor de una hora diaria a desplazarse. Esa cifra se mantiene sorprendentemente estable a través de siglos y culturas, ya sean ciudades amuralladas o suburbios con automóvil. Cambian las condiciones, pero no el tiempo que estamos dispuestos a "perder en traslados".
 Esa observación se conoce como la constante de Marchetti, por el físico italiano que la popularizó.
 
@@ -32,3 +33,37 @@ Y cuando se acaban los créditos o el modelo está saturado, el código que ibas
 Que algo se pueda hacer en quince minutos con la mejor herramienta no significa que debas comprometer quince minutos. El compromiso debería considerar el caso degradado, no el óptimo. El sistema no generará holgura para ti: tienes que producirla tú mismo.
 
 Considera crear un plan B (y otro plan C, y quizás hasta un plan D) y cuál es su impacto en tus tareas. Puede ser fácil cambiarse de Claude a Gemini o ChatGPT, pero ¿qué pasa si lo que falla es tu conexión a internet? Ahí está la resiliencia. Y considera siempre andar con zapatos cómodos para caminar ;D
+
+:::
+
+:::{.content-visible when-profile="eng"}
+On average, people spend about an hour a day commuting. That figure stays surprisingly stable across centuries and cultures, whether in walled cities or car-based suburbs. Conditions change, but not the time we are willing to "lose in transit".
+This observation is known as Marchetti's constant, after the Italian physicist who popularized it.
+
+
+![[David Montgomery / CityLab](https://bigthink.com/strange-maps/marchettis-constant/)](./images/marchetti.webp){fig-alt="Diagram of urban radius growth by mode of transport"}
+
+
+When a faster means of transport appears, we don't spend the saved time on something else. We spend it on distance. We move farther away, where housing is cheaper, until the hour is full again. The tram, the car and the subway didn't give us free time: they gave us bigger cities.
+
+## The same, but with code
+
+I suspect the same thing happens with productivity. The computer, high-level languages, automation and now artificial intelligence have drastically reduced the cost of producing a unit of work. None of them shortened the workday. What they did was raise expectations of what could be delivered in a workday.
+
+This phenomenon also has a name: Jevons' paradox. When the use of a resource becomes more efficient, its total consumption increases instead of decreasing. Watt made the steam engine much more efficient and the United Kingdom ended up burning more coal, not less.
+
+## The problem
+
+A system that always runs at full capacity has no slack. And without slack, a disturbance can't be absorbed, so you absorb it yourself.
+
+A failure on the subway turns a fifteen-minute trip into an hour, because the alternatives aren't as efficient. We move far away betting that the fast system works every day... and it never does.
+
+And when the credits run out or the model is saturated, the code you were going to finish before lunch takes up the whole afternoon again. Because we also move far away there: we accept scopes that are only reasonable if the tool performs at its maximum.
+
+## So what?
+
+That something can be done in fifteen minutes with the best tool doesn't mean you should commit fifteen minutes. The commitment should consider the degraded case, not the optimal one. The system won't generate slack for you: you have to produce it yourself.
+
+Consider making a plan B (and a plan C, and maybe even a plan D) and what each one does to your tasks. It may be easy to switch from Claude to Gemini or ChatGPT, but what if what fails is your internet connection? That is where resilience comes in. And always consider wearing comfortable shoes for walking ;D
+
+:::
